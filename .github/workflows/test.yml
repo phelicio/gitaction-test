@@ -5,6 +5,7 @@ on:
 
 jobs:
   test:
+      runs-on: ubuntu-latest
       steps:
       - name: Extract PR number and origin branch from merge message
         id: origin_meta
