@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - main
+      - main  
 
 
 jobs:
@@ -17,10 +17,8 @@ jobs:
       run: |
         set -euo pipefail
 
-        export RAW_COMMIT_MSG='INFRA-112312 Merge pull request #9521 from "branch-com-aspas" - "Correção de Bug"'
-
-        RAW_MSG=$(echo "$RAW_COMMIT_MSG" | head -n 1 | tr -d '"' | tr -d "'")
-
+        RAW_MSG="${{ 'Mensagem com "aspas" quebra tudo' }}"
+        echo "$RAW_MSG"
         MSG="$(printf '%s' "$RAW_MSG" | tr -d '\r' | head -n 1)"
         echo "Head commit subject: $MSG"
 
