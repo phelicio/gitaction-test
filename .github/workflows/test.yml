@@ -14,7 +14,7 @@ jobs:
       run: |
         set -euo pipefail
 
-        RAW_MSG="INFRA-1231 \"teste\""
+        RAW_MSG="INFRA-1231 \\"teste\\""
 
         MSG="$(printf '%s' "$RAW_MSG" | tr -d '\r' | head -n 1)"
         echo "Head commit subject: $MSG"
