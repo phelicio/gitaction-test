@@ -5,34 +5,34 @@ on:
 
 jobs:
   test:
-      runs-on: ubuntu-latest
-      steps:
-      - name: Extract PR number and origin branch from merge message
-        id: origin_meta
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
+    runs-on: ubuntu-latest
+    steps:
+    - name: Extract PR number and origin branch from merge message
+      id: origin_meta
+      if: always()
+      shell: bash
+      run: |
+        set -euo pipefail
 
-          RAW_MSG="INFRA-1231 "teste""
+        RAW_MSG="INFRA-1231 \"teste\""
 
-          MSG="$(printf '%s' "$RAW_MSG" | tr -d '\r' | head -n 1)"
-          echo "Head commit subject: $MSG"
+        MSG="$(printf '%s' "$RAW_MSG" | tr -d '\r' | head -n 1)"
+        echo "Head commit subject: $MSG"
 
-          PR_NUMBER="$(printf '%s' "$MSG" | sed -nE 's/.*Merge pull request #([0-9]+).*/\1/p')"
-          BRANCH_ORIGIN="$(printf '%s' "$MSG" | sed -nE 's/.* from [^/[:space:]]+\/(.+)$/\1/p')"
+        PR_NUMBER="$(printf '%s' "$MSG" | sed -nE 's/.*Merge pull request #([0-9]+).*/\1/p')"
+        BRANCH_ORIGIN="$(printf '%s' "$MSG" | sed -nE 's/.* from [^/[:space:]]+\/(.+)$/\1/p')"
 
-          [[ -z "${PR_NUMBER:-}" ]] && PR_NUMBER="N/A"
-          [[ -z "${BRANCH_ORIGIN:-}" ]] && BRANCH_ORIGIN="${GITHUB_REF_NAME:-N/A}"
+        [[ -z "${PR_NUMBER:-}" ]] && PR_NUMBER="N/A"
+        [[ -z "${BRANCH_ORIGIN:-}" ]] && BRANCH_ORIGIN="${GITHUB_REF_NAME:-N/A}"
 
-          echo "Resolved PR_NUMBER=$PR_NUMBER"
-          echo "Resolved BRANCH_ORIGIN=$BRANCH_ORIGIN"
+        echo "Resolved PR_NUMBER=$PR_NUMBER"
+        echo "Resolved BRANCH_ORIGIN=$BRANCH_ORIGIN"
 
-          {
-            echo "pr_number<<EOF"
-            echo "$PR_NUMBER"
-            echo "EOF"
-            echo "branch_origin<<EOF"
-            echo "$BRANCH_ORIGIN"
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
+        {
+          echo "pr_number<<EOF"
+          echo "$PR_NUMBER"
+          echo "EOF"
+          echo "branch_origin<<EOF"
+          echo "$BRANCH_ORIGIN"
+          echo "EOF"
+        } >> "$GITHUB_OUTPUT"
