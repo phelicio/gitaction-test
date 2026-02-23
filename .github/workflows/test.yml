@@ -17,7 +17,7 @@ jobs:
       run: |
         set -euo pipefail
 
-        RAW_MSG="${{ 'Mensagem com "aspas" quebra tudo' }}"
+        RAW_MSG="${{ 'INFRA-123 Mensagem com "aspas" quebra tudo' }}"
         echo "$RAW_MSG"
         MSG="$(printf '%s' "$RAW_MSG" | tr -d '\r' | head -n 1)"
         echo "Head commit subject: $MSG"
